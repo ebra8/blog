@@ -1,5 +1,14 @@
-<h1>Edit blog post</h1>
+<div class="action-links">
+  <%= link_to "← Back to Post", @blog_post %>
+  <%= link_to "All Posts", root_path %>
+</div>
+
+<h1>Edit Blog Post</h1>
 
 <%= render partial: "form", locals: {blog_post: @blog_post}%>
 
-<%= button_to "Delete", @blog_post, method: :delete, data: {turbo_confirm: "Are you sure?"} %>
+<div style="text-align: center; margin-top: 2rem;">
+  <%= button_to "Delete Post", @blog_post, method: :delete, 
+                data: {turbo_confirm: "Are you sure you want to delete this post?"}, 
+                class: "btn btn-danger" %>
+</div>
